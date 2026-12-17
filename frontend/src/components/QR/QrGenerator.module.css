@@ -1,0 +1,145 @@
+.generator {
+  width: 100%;
+}
+
+/* Form */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.inputGroup {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.inputWrapper {
+  position: relative;
+  flex: 1;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.inputWrapper .urlInput {
+  padding-left: 2.75rem;
+  font-size: var(--text-base);
+  height: 52px;
+  background: var(--bg-elevated);
+  border-color: var(--border-hover);
+}
+.inputWrapper .urlInput:focus { border-color: var(--accent); }
+
+.generateBtn {
+  flex-shrink: 0;
+  height: 52px;
+}
+
+.errorMsg {
+  font-size: var(--text-sm);
+}
+
+.labelRow {
+  animation: fadeUp 0.2s ease both;
+}
+
+.labelInput {
+  font-size: var(--text-sm);
+  height: 44px;
+}
+
+/* QR Result */
+.result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  padding-top: var(--space-8);
+  animation: scaleIn 0.3s ease both;
+}
+
+.qrFrame {
+  position: relative;
+  padding: var(--space-5);
+  background: white;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg), var(--shadow-accent);
+}
+
+.qrCorner {
+  position: absolute;
+  inset: -1px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, var(--accent-border), transparent 50%, var(--accent-border));
+  z-index: -1;
+}
+
+.qrImage {
+  width: 240px;
+  height: 240px;
+  display: block;
+  border-radius: var(--radius);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.saveStatus {
+  min-height: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.savingText {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.savedText {
+  font-size: var(--text-sm);
+  color: var(--success);
+  animation: fadeIn 0.2s ease;
+}
+
+.saveErrorText {
+  font-size: var(--text-sm);
+  color: var(--warning);
+  animation: fadeIn 0.2s ease;
+}
+
+.guestNote {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: var(--lh-snug);
+}
+.guestNote a {
+  color: var(--accent-light);
+  font-weight: 500;
+}
+.guestNote a:hover { color: var(--text-primary); }
+
+@media (max-width: 540px) {
+  .inputGroup { flex-direction: column; }
+  .generateBtn { width: 100%; }
+  .qrImage { width: 200px; height: 200px; }
+}

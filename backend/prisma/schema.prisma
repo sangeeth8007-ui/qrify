@@ -1,0 +1,40 @@
+// Prisma schema for QRify
+// Docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  qrCodes   QrCode[]
+
+  @@index([email])
+  @@map("users")
+}
+
+model QrCode {
+  id        String   @id @default(cuid())
+  url       String
+  label     String?
+  imageData String   // base64 PNG data URL
+  userId    String?
+  createdAt DateTime @default(now())
+
+  user      User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([createdAt])
+  @@map("qr_codes")
+}

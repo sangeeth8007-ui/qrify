@@ -1,0 +1,31 @@
+# Render Blueprint for QRify Backend + Managed PostgreSQL
+# https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: qrify-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install && npx prisma generate
+    startCommand: npx prisma db push && npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 4000
+      - key: DATABASE_URL
+        fromDatabase:
+          name: qrify-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: ALLOWED_ORIGINS
+        value: https://qrify.in,https://www.qrify.in
+
+databases:
+  - name: qrify-db
+    databaseName: qrify
+    user: qrify
+    plan: free
