@@ -79,7 +79,7 @@ export default function RegisterPage() {
       <Helmet>
         <title>Create account – QRify</title>
         <meta name="description" content="Create a free QRify account to save and manage your QR codes." />
-        <link rel="canonical" href="https://qrify.in/register" />
+        <link rel="canonical" href="https://qrify-dusky.vercel.app/register" />
         <meta name="robots" content="noindex" />
       </Helmet>
 

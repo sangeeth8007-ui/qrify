@@ -9,7 +9,7 @@ export default function HomePage() {
       <Helmet>
         <title>QRify – Free QR Code Generator | URL to QR Code</title>
         <meta name="description" content="Generate QR codes from any URL instantly. Free, fast and no account required. Download as PNG and share anywhere." />
-        <link rel="canonical" href="https://qrify.in/" />
+        <link rel="canonical" href="https://qrify-dusky.vercel.app/" />
       </Helmet>
 
       {/* Hero */}

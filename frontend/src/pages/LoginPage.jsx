@@ -61,7 +61,7 @@ export default function LoginPage() {
       <Helmet>
         <title>Sign in – QRify</title>
         <meta name="description" content="Sign in to QRify to access your saved QR codes." />
-        <link rel="canonical" href="https://qrify.in/login" />
+        <link rel="canonical" href="https://qrify-dusky.vercel.app/login" />
         <meta name="robots" content="noindex" />
       </Helmet>
 
